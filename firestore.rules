@@ -1,0 +1,81 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isValidMeetup() {
+      return request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 50
+        && request.resource.data.category is string
+        && request.resource.data.creatorId is string
+        && request.resource.data.location is map
+        && request.resource.data.location.latitude is number
+        && request.resource.data.location.longitude is number
+        && request.resource.data.location.geohash is string
+        && request.resource.data.participants is list
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.expiresAt is timestamp
+        && request.resource.data.isActive is bool;
+    }
+
+    // Meetups collection rules
+    match /meetups/{meetupId} {
+      // Anyone authenticated can read active meetups
+      allow read: if isAuthenticated()
+        && resource.data.isActive == true
+        && resource.data.expiresAt > request.time;
+
+      // Only authenticated users can create meetups
+      allow create: if isAuthenticated()
+        && isValidMeetup()
+        && request.resource.data.creatorId == request.auth.uid
+        && request.resource.data.participants[0] == request.auth.uid;
+
+      // Only the creator can delete their meetup
+      allow delete: if isAuthenticated()
+        && resource.data.creatorId == request.auth.uid;
+
+      // Users can update meetups to join/leave (only participants array)
+      allow update: if isAuthenticated()
+        && (
+          // User is joining
+          (!request.auth.uid in resource.data.participants
+            && request.auth.uid in request.resource.data.participants
+            && request.resource.data.diff(resource.data).affectedKeys()
+              .hasOnly(['participants']))
+          ||
+          // User is leaving
+          (request.auth.uid in resource.data.participants
+            && !request.auth.uid in request.resource.data.participants
+            && request.resource.data.diff(resource.data).affectedKeys()
+              .hasOnly(['participants']))
+          ||
+          // Creator is deactivating
+          (resource.data.creatorId == request.auth.uid
+            && request.resource.data.diff(resource.data).affectedKeys()
+              .hasOnly(['isActive']))
+        );
+    }
+
+    // Users collection (optional, for future use)
+    match /users/{userId} {
+      allow read: if isAuthenticated();
+      allow write: if isOwner(userId);
+    }
+
+    // Deny all other access
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -3,65 +3,175 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  padding: 1rem;
+  padding: 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Animated Sunset Sky Background */
+.login-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 120%, #ff6b5b 0%, transparent 50%),
+    radial-gradient(ellipse 60% 40% at 20% 80%, #ffb347 0%, transparent 40%),
+    radial-gradient(ellipse 70% 50% at 80% 90%, #ff8a9b 0%, transparent 45%),
+    linear-gradient(180deg,
+      #1a2744 0%,
+      #2d3f5f 20%,
+      #ff8a9b 60%,
+      #ffb347 80%,
+      #ff6b5b 100%
+    );
+  animation: sunsetPulse 8s ease-in-out infinite;
+  z-index: -2;
+}
+
+@keyframes sunsetPulse {
+  0%, 100% {
+    filter: brightness(1) saturate(1);
+  }
+  50% {
+    filter: brightness(1.1) saturate(1.15);
+  }
+}
+
+/* Floating Particles Effect */
+.login-container::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.4) 1px, transparent 1px),
+    radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.3) 1px, transparent 1px),
+    radial-gradient(circle at 40% 70%, rgba(255, 255, 255, 0.35) 1px, transparent 1px),
+    radial-gradient(circle at 65% 50%, rgba(255, 255, 255, 0.25) 1px, transparent 1px),
+    radial-gradient(circle at 90% 80%, rgba(255, 255, 255, 0.3) 1px, transparent 1px);
+  background-size: 200px 200px;
+  animation: sparkle 4s ease-in-out infinite;
+  z-index: -1;
+  pointer-events: none;
+}
+
+@keyframes sparkle {
+  0%, 100% {
+    opacity: 0.5;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-10px);
+  }
 }
 
 .login-card {
-  background: var(--surface);
-  padding: 2.5rem;
-  border-radius: 1rem;
-  box-shadow: var(--shadow-lg);
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  padding: 3rem;
+  border-radius: 28px;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.15),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.2);
   width: 100%;
-  max-width: 400px;
+  max-width: 420px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  animation: cardReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
+  transform: translateY(40px) scale(0.95);
+}
+
+@keyframes cardReveal {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 .login-header {
   text-align: center;
-  margin-bottom: 2rem;
+  margin-bottom: 2.5rem;
 }
 
 .login-header h1 {
-  font-size: 2.5rem;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 800;
+  color: white;
+  text-shadow: 0 2px 20px rgba(255, 107, 91, 0.5);
   margin-bottom: 0.5rem;
+  letter-spacing: -0.02em;
+  animation: titleGlow 3s ease-in-out infinite;
+}
+
+@keyframes titleGlow {
+  0%, 100% {
+    text-shadow: 0 2px 20px rgba(255, 107, 91, 0.5);
+  }
+  50% {
+    text-shadow: 0 2px 30px rgba(255, 179, 71, 0.7);
+  }
 }
 
 .login-header p {
-  color: var(--text-secondary);
-  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 1.05rem;
+  font-weight: 500;
 }
 
 .google-btn {
   width: 100%;
-  padding: 0.875rem;
+  padding: 1rem 1.25rem;
   background: white;
-  border: 2px solid var(--border-color);
-  border-radius: 0.5rem;
+  border: none;
+  border-radius: 14px;
+  font-family: var(--font-body);
   font-size: 1rem;
   font-weight: 600;
+  color: var(--navy);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 0.75rem;
-  transition: all 0.2s;
+  transition: var(--transition-bounce);
   margin-bottom: 1.5rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+@keyframes slideUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .google-btn:hover:not(:disabled) {
-  border-color: var(--primary-color);
-  background-color: #f8fafc;
-  transform: translateY(-1px);
-  box-shadow: var(--shadow);
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.google-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
 }
 
 .divider {
   text-align: center;
-  margin: 1.5rem 0;
+  margin: 1.75rem 0;
   position: relative;
+  animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+  opacity: 0;
+  transform: translateY(20px);
 }
 
 .divider::before {
@@ -71,67 +181,122 @@
   left: 0;
   right: 0;
   height: 1px;
-  background: var(--border-color);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
 }
 
 .divider span {
   position: relative;
-  background: var(--surface);
-  padding: 0 1rem;
-  color: var(--text-secondary);
+  background: transparent;
+  padding: 0 1.25rem;
+  color: rgba(255, 255, 255, 0.7);
   font-size: 0.875rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
 }
 
-form {
+.login-card form {
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  padding: 0;
+  animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards;
+  opacity: 0;
+  transform: translateY(20px);
 }
 
-form input {
-  padding: 0.875rem;
-  border: 2px solid var(--border-color);
-  border-radius: 0.5rem;
+.login-card form input {
+  padding: 1rem 1.25rem;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 14px;
+  font-family: var(--font-body);
   font-size: 1rem;
-  transition: all 0.2s;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  transition: var(--transition-smooth);
 }
 
-form input:focus {
+.login-card form input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.login-card form input:focus {
   outline: none;
-  border-color: var(--primary-color);
+  border-color: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.1);
 }
 
 .email-btn {
-  padding: 0.875rem;
-  background: var(--primary-color);
+  padding: 1rem 1.25rem;
+  background: var(--gradient-button);
   color: white;
   border: none;
-  border-radius: 0.5rem;
+  border-radius: 14px;
+  font-family: var(--font-body);
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: var(--transition-bounce);
+  margin-top: 0.5rem;
+  box-shadow: 0 4px 20px rgba(255, 107, 91, 0.4);
 }
 
 .email-btn:hover:not(:disabled) {
-  background: var(--primary-hover);
-  transform: translateY(-1px);
-  box-shadow: var(--shadow);
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 8px 30px rgba(255, 107, 91, 0.5);
+}
+
+.email-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
 }
 
 .toggle-auth {
   text-align: center;
-  margin-top: 1.5rem;
-  font-size: 0.875rem;
-  color: var(--text-secondary);
+  margin-top: 2rem;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.75);
+  animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.5s forwards;
+  opacity: 0;
+  transform: translateY(20px);
 }
 
 .toggle-auth span {
-  color: var(--primary-color);
+  color: white;
   font-weight: 600;
   cursor: pointer;
+  position: relative;
 }
 
-.toggle-auth span:hover {
-  text-decoration: underline;
+.toggle-auth span::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--gradient-button);
+  transition: width 0.3s ease;
+}
+
+.toggle-auth span:hover::after {
+  width: 100%;
+}
+
+/* Error Message Override for Login */
+.login-card .error-message {
+  background: rgba(255, 107, 91, 0.2);
+  border: 1px solid rgba(255, 107, 91, 0.4);
+  color: white;
+}
+
+@media (max-width: 480px) {
+  .login-card {
+    padding: 2rem;
+    border-radius: 20px;
+  }
+
+  .login-header h1 {
+    font-size: 2.25rem;
+  }
 }
